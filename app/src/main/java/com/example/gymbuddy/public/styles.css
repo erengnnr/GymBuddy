@@ -1,0 +1,1654 @@
+:root {
+  --accent-rgb: 245,184,46;
+  --bg: #000000;
+  --card: #1c1c1e;
+  --card-2: #252528;
+  --text: #ffffff;
+  --muted: #9a9aa0;
+  --line: #343437;
+  --accent: #f5b82e;
+  --accent-soft: #332a14;
+  --danger: #ff5252;
+  --ok: #4caf50;
+  --shadow: rgba(0, 0, 0, .35);
+  --shell-bg: radial-gradient(circle at top, #17130a 0, #000 34%);
+  --topbar-bg: linear-gradient(180deg, rgba(0,0,0,.94), rgba(0,0,0,.68), rgba(0,0,0,0));
+  --card-end: #151517;
+  --input-bg: #111114;
+  --text-on-accent: #111;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+body { overscroll-behavior-y: none; }
+button, input, select, textarea { font: inherit; }
+button { border: 0; }
+#app { min-height: 100vh; min-height: 100dvh; }
+.boot { min-height: 100vh; display: grid; place-items: center; align-content: center; gap: 10px; padding: 24px; text-align: center; }
+.logo-mark { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 26px; background: linear-gradient(135deg, var(--accent), #ffe08a); color: #101010; font-weight: 950; font-size: 24px; box-shadow: 0 18px 45px rgba(var(--accent-rgb), .18); overflow: hidden; }
+.logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+.boot h1 { margin: 0; font-size: 28px; letter-spacing: -.04em; }
+.boot p { margin: 0; color: var(--muted); }
+.shell { min-height: 100vh; min-height: 100dvh; padding: env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom)); background: var(--shell-bg); }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 18px 12px; background: var(--topbar-bg); backdrop-filter: blur(12px); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .mark { width: 38px; height: 38px; border-radius: 14px; display: grid; place-items: center; background: #111; overflow: hidden; box-shadow: 0 10px 24px rgba(var(--accent-rgb), .12); }
+.brand .mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand h1 { margin: 0; font-size: 19px; line-height: 1; letter-spacing: -.03em; }
+.brand p { margin: 4px 0 0; color: var(--muted); font-size: 12px; white-space: normal; overflow: visible; text-overflow: clip; max-width: 210px; line-height: 1.15; }
+.mini-profile { color: var(--accent); font-size: 12px; font-weight: 900; border: 1px solid rgba(var(--accent-rgb), .35); background: rgba(var(--accent-rgb), .10); border-radius: 999px; padding: 8px 10px; }
+.content { padding: 12px 16px 18px; max-width: 720px; margin: 0 auto; }
+.card { background: linear-gradient(180deg, var(--card), var(--card-end)); border: 1px solid var(--line); border-radius: 28px; padding: 20px; box-shadow: 0 16px 38px var(--shadow); margin: 0 0 14px; }
+.card.mini { text-align: center; padding: 18px; }
+.card.mini strong { display: block; color: var(--accent); font-size: 28px; }
+.card.mini span { color: var(--muted); font-size: 12px; font-weight: 800; }
+.card h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.045em; }
+.card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.035em; }
+.card p { margin: 0; color: var(--muted); line-height: 1.45; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stack { display: grid; gap: 10px; }
+.spacer { height: 10px; }
+.small { font-size: 12px; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 10px; color: var(--accent); background: rgba(var(--accent-rgb), .11); border: 1px solid rgba(var(--accent-rgb), .28); font-size: 12px; font-weight: 800; }
+.badge.ok { color: #78e08f; background: rgba(76,175,80,.12); border-color: rgba(76,175,80,.32); }
+.badge.warn { color: #ffcd66; background: rgba(255,193,7,.12); border-color: rgba(255,193,7,.32); }
+.field { display: grid; gap: 7px; margin: 10px 0; }
+label { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+input, select, textarea { width: 100%; color: var(--text); background: var(--input-bg); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; outline: none; }
+select { min-height: 56px; }
+textarea { min-height: 104px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: rgba(var(--accent-rgb), .8); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .12); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border-radius: 999px; padding: 0 18px; font-weight: 900; color: var(--text-on-accent); background: var(--accent); cursor: pointer; }
+.btn:active, .day-card:active, .option:active { transform: scale(.985); }
+.btn.secondary { background: #28282b; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .35); }
+.btn.danger { background: rgba(255,82,82,.12); color: #ff7676; border: 1px solid rgba(255,82,82,.35); }
+.btn.full { width: 100%; }
+.btn.small { min-height: 38px; padding: 0 13px; font-size: 13px; flex: 0 0 auto; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px; background: #0f0f12; border: 1px solid var(--line); border-radius: 999px; }
+.tab-btn { min-height: 42px; border-radius: 999px; background: transparent; color: var(--muted); font-weight: 900; }
+.tab-btn.active { background: var(--accent); color: #111; }
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.date-card { display: flex; justify-content: space-between; gap: 16px; align-items: center; background: linear-gradient(90deg, #2b2412, #151517); }
+.date-card h2 { font-size: 56px; margin: 8px 0 4px; color: var(--accent); }
+.day-card { width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; background: var(--card-end); border: 1px solid var(--line); margin: 0 0 10px; color: var(--text); }
+.day-number { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 16px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); font-weight: 950; }
+.day-main { flex: 1; min-width: 0; }
+.day-main strong { display: block; font-size: 16px; }
+.day-main span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.chev { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 999px; color: var(--accent); background: #262628; font-weight: 950; }
+.region-card { background: linear-gradient(180deg, #1c1c1f, #121214); border: 1px solid var(--line); border-radius: 28px; padding: 16px; margin: 0 0 14px; box-shadow: 0 16px 38px rgba(0,0,0,.26); }
+.part-card { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 14px; margin-top: 12px; }
+.part-card strong { display: block; }
+.part-card span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.move-buttons { display: inline-flex; gap: 6px; align-items: center; flex: 0 0 auto; }
+.move-btn, .icon-btn { min-width: 36px; min-height: 36px; border-radius: 14px; background: #2a2a2d; color: var(--accent); border: 1px solid var(--line); font-weight: 950; }
+.icon-btn.danger { color: #ff7676; background: rgba(255,82,82,.10); border-color: rgba(255,82,82,.28); }
+.exercise { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.exercise:last-child { border-bottom: 0; }
+.exercise strong { font-size: 14px; }
+.exercise span { color: var(--muted); font-size: 12px; display: block; margin-top: 4px; }
+.exercise-actions { display: flex; align-items: center; gap: 6px; }
+.option { width: 100%; text-align: left; min-height: 58px; padding: 16px; border-radius: 20px; background: var(--card-end); border: 1px solid var(--line); color: var(--text); font-weight: 900; }
+.option span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; font-weight: 650; }
+.option.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.entry-card { position: relative; min-height: 260px; overflow: hidden; border-radius: 34px; background: linear-gradient(135deg, #37270b, #0d0d0e); border: 1px solid var(--line); margin: 0 0 16px; padding: 24px; box-shadow: 0 18px 45px rgba(0,0,0,.38); }
+.entry-card.alt { background: linear-gradient(135deg, #101010, #34250a); }
+.entry-copy { position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 2; }
+.entry-copy h2 { font-size: 28px; margin: 12px 0 8px; letter-spacing: -.05em; }
+.entry-copy p { color: #e6e6e6; margin: 0; line-height: 1.45; }
+.entry-arrow { position: absolute; right: 20px; top: 20px; width: 46px; height: 46px; border-radius: 999px; background: rgba(0,0,0,.4); display: grid; place-items: center; color: var(--accent); font-size: 30px; }
+.discover-card { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; color: var(--text); background: linear-gradient(90deg, #2b2412, #151517); border: 1px solid var(--line); border-radius: 26px; padding: 18px 20px; margin: 0 0 14px; }
+.discover-card strong, .list-row strong { display: block; }
+.discover-card span, .list-row span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+.list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.list-row:last-child { border-bottom: 0; }
+.result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+.result span { display: block; color: var(--muted); font-size: 12px; }
+.result strong { display: block; color: var(--accent); font-size: 22px; margin-top: 4px; }
+.check-row { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); text-transform: none; letter-spacing: normal; font-size: 14px; color: var(--text); }
+.check-row:last-child { border-bottom: 0; }
+.check-row input { width: 22px; height: 22px; accent-color: var(--accent); }
+.check-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.workout-summary-card { position: sticky; top: calc(78px + env(safe-area-inset-top)); z-index: 3; background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.workout-summary-card h2 { margin-bottom: 4px; }
+.workout-summary-card p { color: var(--muted); margin: 0; font-weight: 800; }
+.workout-region-card { padding: 16px; }
+.workout-region-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; }
+.workout-region-head h3 { margin: 0; color: var(--accent); }
+.workout-region-head span { color: var(--muted); font-size: 12px; font-weight: 850; }
+.workout-part { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.workout-part:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.workout-part h4 { margin: 0 0 4px; font-size: 13px; color: var(--text); letter-spacing: .02em; text-transform: uppercase; }
+.workout-check-row { border-radius: 18px; padding: 12px 10px; margin: 5px 0; border-bottom: 0; transition: opacity .18s ease, background .18s ease, transform .18s ease, filter .18s ease; }
+.workout-check-row.is-done, .workout-check-row:has(input:checked) { opacity: .56; background: rgba(255,255,255,.055); filter: grayscale(.25); }
+.workout-check-row.is-done strong, .workout-check-row:has(input:checked) strong { text-decoration: line-through; color: var(--muted); }
+.finish-workout-card { padding-top: 14px; }
+
+.profile-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
+.avatar-picker { display: grid; gap: 8px; place-items: center; text-transform: none; letter-spacing: normal; color: var(--accent); }
+.avatar { width: 92px; height: 92px; border-radius: 999px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), #ffe08a); color: #111; font-size: 26px; font-weight: 950; border: 3px solid rgba(var(--accent-rgb), .3); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-picker em { font-size: 12px; font-style: normal; }
+.bottom-nav { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px; border-radius: 30px; background: rgba(28,28,30,.42); background: color-mix(in srgb, var(--card) 50%, transparent); border: 1px solid rgba(255,255,255,.13); box-shadow: 0 18px 48px rgba(0,0,0,.32); -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%); }
+.nav-item { display: grid; place-items: center; gap: 4px; min-height: 58px; border-radius: 22px; color: var(--muted); background: transparent; font-size: 11px; font-weight: 850; }
+.nav-item .ico { font-size: 19px; line-height: 1; }
+.nav-item.active { background: rgba(var(--accent-rgb), .88); color: #111; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.toast { position: fixed; left: 18px; right: 18px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 50; max-width: 680px; margin: 0 auto; border-radius: 20px; padding: 14px 16px; background: #202024; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.5); color: var(--text); font-weight: 800; animation: pop .18s ease-out; }
+.toast.err { border-color: rgba(255,82,82,.42); color: #ff8a8a; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.68); display: grid; place-items: end center; padding: 16px; }
+.modal { width: 100%; max-width: 680px; max-height: 86vh; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 20px; box-shadow: 0 -24px 80px rgba(0,0,0,.55); }
+.modal h2 { margin: 0 0 8px; letter-spacing: -.04em; }
+@media (min-width: 740px) { .bottom-nav { left: 50%; right: auto; width: 680px; transform: translateX(-50%); } .modal-backdrop { place-items: center; } }
+@media (max-width: 430px) { .grid2, .result { grid-template-columns: 1fr; } .install-hint { display: none; } .content { padding-left: 14px; padding-right: 14px; } .card { border-radius: 24px; } .profile-card, .hero { grid-template-columns: 1fr; text-align: center; } .profile-card .avatar-picker { margin: 0 auto; } }
+
+
+.verify-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; padding: 14px 15px; border-radius: 22px; background: rgba(var(--accent-rgb), .11); border: 1px solid rgba(var(--accent-rgb), .30); }
+.verify-banner strong { display: block; color: var(--accent); font-size: 14px; }
+.verify-banner span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.35; }
+.theme-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.theme-dot { width: 44px; height: 44px; border-radius: 999px; background: var(--dot); border: 3px solid rgba(255,255,255,.10); box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+.theme-dot.active { outline: 3px solid var(--text); outline-offset: 3px; }
+.ranking-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; color: var(--text); background: var(--card-end); border: 1px solid var(--line); border-radius: 22px; padding: 14px 15px; margin: 0 0 10px; }
+.ranking-row:last-child { margin-bottom: 0; }
+.ranking-row strong { display: block; font-size: 15px; }
+.ranking-row span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; line-height: 1.35; }
+.ranking-row small { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
+.ranking-row b { color: var(--accent); font-size: 13px; }
+.star { color: #4b4b50; letter-spacing: 1px; }
+.star.on { color: var(--accent); }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 16px 0; }
+.info-grid div { border-radius: 18px; padding: 13px; background: var(--input-bg); border: 1px solid var(--line); text-align: center; }
+.info-grid span { display: block; color: var(--muted); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .05em; }
+.info-grid strong { display: block; color: var(--accent); font-size: 18px; margin-top: 4px; }
+.rating-box { border-radius: 22px; border: 1px solid var(--line); background: rgba(255,255,255,.035); padding: 14px; margin: 12px 0; }
+.rating-box strong { display: block; margin-bottom: 10px; }
+.rate-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.rate-btn { min-height: 42px; border-radius: 16px; background: var(--card-2); color: var(--muted); border: 1px solid var(--line); font-weight: 950; }
+.rate-btn.active { color: var(--text-on-accent); background: var(--accent); border-color: var(--accent); }
+@media (max-width: 430px) { .verify-banner { align-items: flex-start; flex-direction: column; } .info-grid { grid-template-columns: 1fr; } .rate-buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* V5: Program günü düzenleme, takvim, hareket kütüphanesi ve profil kalori */
+.day-card { position: relative; padding: 0; overflow: hidden; }
+.day-open { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 58px 16px 16px; text-align: left; color: var(--text); background: transparent; }
+.rename-day-btn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.exercise small { display: block; color: var(--accent); font-size: 11px; margin-top: 4px; }
+.result-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.result-grid div { background: var(--input-bg); border: 1px solid var(--line); border-radius: 18px; padding: 12px; text-align: center; }
+.result-grid span { display: block; color: var(--muted); font-size: 11px; font-weight: 850; }
+.result-grid strong { display: block; margin-top: 4px; color: var(--accent); font-size: 17px; }
+.verify-box { border-color: rgba(var(--accent-rgb), .32); background: linear-gradient(180deg, rgba(var(--accent-rgb), .12), #151517); }
+.calendar-card { overflow: hidden; }
+.calendar-nav { display: flex; align-items: center; gap: 8px; color: var(--accent); }
+.calendar-nav strong { min-width: 118px; text-align: center; color: var(--text); font-size: 13px; }
+.calendar-week, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calendar-week { margin: 16px 0 8px; }
+.calendar-week span { text-align: center; color: var(--muted); font-size: 11px; font-weight: 900; }
+.calendar-day, .calendar-empty { min-height: 44px; border-radius: 15px; display: grid; place-items: center; position: relative; }
+.calendar-day { color: var(--text); background: var(--input-bg); border: 1px solid var(--line); font-weight: 900; }
+.calendar-day.today { border-color: rgba(var(--accent-rgb), .55); color: var(--accent); }
+.calendar-day.selected { background: var(--accent); color: #111; border-color: var(--accent); }
+.calendar-day i, .calendar-day b { position: absolute; width: 6px; height: 6px; border-radius: 999px; bottom: 6px; }
+.calendar-day i { background: #69e08a; }
+.calendar-day b { background: var(--accent); }
+.calendar-day.selected i, .calendar-day.selected b { background: #111; }
+.calendar-status { margin-top: 14px; border: 1px solid var(--line); background: var(--input-bg); border-radius: 18px; padding: 12px 14px; }
+.calendar-status strong, .calendar-status span { display: block; }
+.calendar-status strong { color: var(--accent); }
+.calendar-status span { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.calendar-status.done { border-color: rgba(76,175,80,.32); }
+.calendar-status.target { border-color: rgba(var(--accent-rgb), .32); }
+.target-form { margin-top: 12px; align-items: stretch; }
+.target-form select { min-height: 44px; }
+.exercise-filter { display: grid; gap: 10px; margin: 14px 0; }
+.exercise-library-list { display: grid; gap: 10px; max-height: 52vh; overflow: auto; padding-right: 2px; }
+.library-card { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; padding: 14px; border-radius: 22px; background: var(--input-bg); border: 1px solid var(--line); }
+.library-card strong { display: block; color: var(--text); font-size: 15px; }
+.library-card span, .library-card small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; }
+.library-card small { color: var(--accent); }
+.library-card p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.library-actions { display: grid; gap: 7px; min-width: 92px; }
+.manual-add { border: 1px solid var(--line); border-radius: 20px; padding: 12px; margin: 12px 0; background: rgba(255,255,255,.03); }
+.manual-add summary { cursor: pointer; color: var(--accent); font-weight: 900; }
+.calorie-card .grid3 input { min-width: 0; }
+@media (max-width: 520px) {
+  .grid3, .result-grid { grid-template-columns: 1fr; }
+  .library-card { grid-template-columns: 1fr; }
+  .library-actions { grid-template-columns: repeat(3, 1fr); min-width: 0; }
+  .calendar-nav strong { min-width: 92px; font-size: 12px; }
+  .calendar-day, .calendar-empty { min-height: 38px; border-radius: 13px; }
+}
+
+/* V6: birleşik takvim, program düzenleme modu, alt bölge filtresi ve ikon cache düzeltmesi */
+.program-edit-bar { display: flex; justify-content: flex-end; margin: -2px 2px 12px; }
+.program-edit-toggle { width: 38px; height: 38px; border-radius: 14px; }
+.program-edit-toggle.active { background: var(--accent); color: #111; border-color: var(--accent); }
+.edit-mode-card { border-color: rgba(var(--accent-rgb), .32); background: linear-gradient(180deg, rgba(var(--accent-rgb), .10), #151517); }
+.day-card.editing { border-color: rgba(var(--accent-rgb), .25); }
+.day-card.editing .day-open { padding-right: 132px; }
+.day-edit-actions { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; align-items: center; }
+.day-edit-actions .move-buttons { gap: 4px; }
+.day-edit-actions .move-btn, .day-edit-actions .icon-btn { min-width: 34px; min-height: 34px; border-radius: 13px; }
+.day-card:not(.editing) .day-open { padding-right: 58px; }
+.day-card:not(.editing) .chev { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
+.merged-calendar { padding: 18px; }
+.calendar-hero { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.calendar-hero-day { width: 74px; height: 74px; border-radius: 26px; display: grid; place-items: center; color: var(--text-on-accent); background: var(--accent); font-size: 38px; font-weight: 950; letter-spacing: -.07em; box-shadow: 0 14px 34px rgba(var(--accent-rgb), .20); }
+.calendar-hero h3 { margin-top: 8px; font-size: 22px; }
+.calendar-title-row { margin-top: 2px; }
+.calendar-action { margin-top: 12px; }
+.start-workout-card { margin-top: 0; }
+.day-picker-list { display: grid; gap: 10px; margin: 14px 0; }
+.exercise-filter select { font-weight: 850; }
+@media (max-width: 430px) {
+  .calendar-hero { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .calendar-title-row { align-items: flex-start; flex-direction: column; }
+  .day-card.editing .day-open { padding-right: 112px; }
+  .day-edit-actions { right: 8px; }
+  .day-edit-actions .move-btn, .day-edit-actions .icon-btn { min-width: 30px; min-height: 30px; }
+}
+
+/* V7: doğrulama mailsiz PWA, aç/kapat kartları ve haftalık takvim */
+.collapsible-card .row.between { align-items: flex-start; }
+.list-preview { margin-top: 12px !important; padding: 12px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--input-bg); }
+.calendar-card.compact .calendar-title-row { margin-top: 2px; }
+.calendar-grid.week-grid { grid-template-columns: repeat(7, 1fr); margin-top: 0; }
+.calendar-expand-toggle { margin-top: 12px; }
+.calendar-nav.compact strong { min-width: auto; padding: 0 4px; color: var(--accent); }
+@media (max-width: 430px) {
+  .collapsible-card .row.between { gap: 10px; }
+  .collapsible-card .row.between .btn.small { min-width: 76px; }
+}
+
+
+/* V8: üst bar aksiyonları, sade takvim, keşfet 3 kart ve profil düzenleme */
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.top-action { width: 38px; height: 38px; min-width: 38px; min-height: 38px; border-radius: 14px; font-size: 15px; display: inline-grid; place-items: center; padding: 0; }
+.profile-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-name-row h2 { margin-bottom: 0; }
+.theme-row.labeled .theme-dot { width: auto; min-width: 76px; height: 46px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--text); font-size: 11px; font-weight: 900; }
+.theme-dot span { position: relative; z-index: 1; white-space: nowrap; }
+.theme-dot::before { content: ''; width: 16px; height: 16px; border-radius: 999px; background: var(--dot); box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
+.discover-grid { display: grid; gap: 14px; }
+.saved-programs-card { gap: 10px; }
+.saved-program-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--input-bg); border-radius: 20px; padding: 12px; }
+.saved-program-row strong, .saved-program-row span { display: block; }
+.saved-program-row span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.simple-date-hero { grid-template-columns: auto 1fr; text-align: left; justify-items: start; padding-bottom: 8px; margin-bottom: 12px; }
+.calendar-hero-day.plain-day { width: auto; height: auto; min-width: 76px; border-radius: 0; background: transparent; color: var(--accent); box-shadow: none; font-size: 58px; line-height: .9; letter-spacing: -.08em; }
+.calendar-hero-month { font-size: 34px; font-weight: 950; color: var(--text); letter-spacing: -.05em; text-transform: none; }
+.calendar-card.compact .calendar-title-row h3 { margin: 0; }
+.start-workout-card h3 { margin-bottom: 4px; }
+.program-edit-toggle.active { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+@media (max-width: 430px) {
+  .topbar { gap: 8px; }
+  .brand p { max-width: 154px; }
+  .topbar-actions { gap: 5px; }
+  .top-action { min-width: 34px; min-height: 34px; }
+  .mini-profile { padding: 7px 9px; }
+  .calendar-hero-day.plain-day { font-size: 52px; min-width: 66px; }
+  .calendar-hero-month { font-size: 30px; }
+  .saved-program-row { align-items: flex-start; flex-direction: column; }
+}
+
+
+/* V10 refinements */
+.profile-card-vertical { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 12px; }
+.profile-card-vertical .avatar-picker { margin: 0 auto; }
+.profile-info-centered { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.profile-name-row { justify-content: center; }
+.profile-name-row h2 { max-width: 15ch; overflow-wrap: anywhere; }
+.collapsible-card > .row.between h3 { margin-bottom: 0; }
+.compact-ranking span { display: none; }
+.detail-primary-actions .btn { text-transform: none; letter-spacing: -.01em; font-weight: 950; font-size: 14px; }
+.start-workout-card .btn { text-transform: none; letter-spacing: -.02em; font-weight: 950; font-size: 16px; }
+.workout-summary-card { top: calc(70px + env(safe-area-inset-top)); }
+.workout-region-card { background: color-mix(in srgb, var(--card) 92%, transparent); }
+.workout-part h4 { color: var(--accent); font-weight: 950; letter-spacing: .03em; }
+.workout-check-row { cursor: pointer; background: color-mix(in srgb, var(--input-bg) 74%, transparent); border: 1px solid transparent; }
+.workout-check-row.is-done, .workout-check-row:has(input:checked) { opacity: .50; background: color-mix(in srgb, var(--input-bg) 55%, #777 18%); border-color: var(--line); transform: scale(.995); }
+.workout-check-row.is-done span, .workout-check-row:has(input:checked) span { color: var(--muted); }
+.finish-workout-card { margin-top: 18px; margin-bottom: 24px; }
+@media (max-width: 430px) {
+  .brand p { max-width: 150px; font-size: 11px; }
+  .brand h1 { font-size: 18px; }
+  .top-action { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+  .program-edit-toggle { width: 34px; height: 34px; }
+}
+
+
+/* V11: eşit profil/keşfet kartları ve etiketsiz tema renkleri */
+.collapsible-card.profile-control-card,
+.discover-grid > .card {
+  width: 100%;
+  border-radius: 28px;
+}
+.collapsible-card.profile-control-card > .row.between,
+.discover-grid > .card > .row.between {
+  min-height: 48px;
+  align-items: center;
+  gap: 14px;
+}
+.collapsible-card.profile-control-card > .row.between > div,
+.discover-grid > .card > .row.between > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+}
+.collapsible-card.profile-control-card h3,
+.discover-grid > .card h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  font-weight: 950;
+  text-align: left;
+}
+.collapsible-card.profile-control-card .btn.small,
+.discover-grid > .card .btn.small {
+  width: 78px;
+  min-width: 78px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 950;
+}
+.theme-row.theme-dots-only {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding: 12px 2px 2px;
+}
+.theme-row.theme-dots-only .theme-dot,
+.theme-row.labeled .theme-dot {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--dot);
+  display: inline-grid;
+  place-items: center;
+  color: transparent;
+}
+.theme-row.theme-dots-only .theme-dot::before,
+.theme-row.labeled .theme-dot::before,
+.theme-row.theme-dots-only .theme-dot span,
+.theme-row.labeled .theme-dot span {
+  display: none !important;
+}
+.theme-row.theme-dots-only .theme-dot.active {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(var(--accent-rgb), .12), 0 12px 28px rgba(0,0,0,.28);
+}
+.discover-grid {
+  min-height: calc(100dvh - 188px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.discover-grid > .card {
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+}
+.discover-grid > .card > .row.between {
+  flex: 0 0 auto;
+}
+.discover-grid > .card .spacer {
+  flex: 0 0 10px;
+}
+.discover-grid .ranking-row {
+  flex: 0 0 auto;
+}
+.profile-control-card {
+  min-height: 86px;
+  justify-content: center;
+}
+.profile-control-card .list-preview,
+.profile-control-card form,
+.profile-control-card .saved-program-row,
+.profile-control-card .theme-row {
+  margin-top: 10px;
+}
+@media (max-width: 430px) {
+  .discover-grid {
+    min-height: calc(100dvh - 176px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  .collapsible-card.profile-control-card h3,
+  .discover-grid > .card h3 {
+    font-size: 19px;
+  }
+  .collapsible-card.profile-control-card .btn.small,
+  .discover-grid > .card .btn.small {
+    width: 72px;
+    min-width: 72px;
+  }
+}
+
+
+/* V12: hareket kütüphanesi geri butonu, keşfet kart görsel dengesi */
+.modal-head { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: -2px 0 14px; }
+.modal-head h2 { margin: 0 0 5px; }
+.modal-head p { margin: 0; color: var(--muted); line-height: 1.35; font-size: 13px; }
+.sticky-modal-head { position: sticky; top: -20px; z-index: 2; padding: 12px 0 10px; background: linear-gradient(180deg, var(--card) 78%, color-mix(in srgb, var(--card) 0%, transparent)); backdrop-filter: blur(16px); }
+.modal-back-btn { min-height: 40px; border-radius: 999px; padding: 0 14px; background: rgba(var(--accent-rgb), .12); color: var(--accent); border: 1px solid rgba(var(--accent-rgb), .30); font-weight: 950; }
+.exercise-filter { margin-bottom: 12px; }
+.exercise-library-list { max-height: 50vh; }
+
+.discover-grid { min-height: calc(100dvh - 204px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); grid-template-rows: repeat(3, minmax(142px, 1fr)); gap: 14px; }
+.discover-grid > .card { justify-content: space-between; padding: 20px; overflow: visible; }
+.discover-card-head { width: 100%; align-items: center !important; }
+.discover-card-head > div { position: relative; padding-left: 48px; min-height: 48px; }
+.discover-card-head h3 { margin-bottom: 5px !important; }
+.discover-card-head p { display: block; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.35; max-width: 32ch; }
+.discover-card-icon { position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 15px; display: grid; place-items: center; background: rgba(var(--accent-rgb), .12); border: 1px solid rgba(var(--accent-rgb), .24); font-size: 19px; }
+.discover-program-card { background: linear-gradient(135deg, color-mix(in srgb, var(--card) 88%, var(--accent) 12%), var(--card-end)); }
+.discover-recipe-card { background: linear-gradient(135deg, color-mix(in srgb, var(--card) 90%, #4caf50 10%), var(--card-end)); }
+.discover-calorie-card { background: linear-gradient(135deg, color-mix(in srgb, var(--card) 88%, #ff7a18 12%), var(--card-end)); }
+.discover-section .ranking-row { border-radius: 18px; padding: 12px 13px; }
+@media (max-width: 430px) {
+  .discover-grid { min-height: calc(100dvh - 184px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); grid-template-rows: repeat(3, minmax(132px, 1fr)); gap: 12px; }
+  .discover-grid > .card { padding: 17px; }
+  .discover-card-head > div { padding-left: 44px; }
+  .discover-card-head p { font-size: 12px; max-width: 24ch; }
+  .discover-card-icon { width: 36px; height: 36px; border-radius: 14px; }
+}
+
+/* V13: Keşfet kartlarını daha kompakt, daha okunaklı ve dengeli hale getir */
+.discover-grid {
+  min-height: auto !important;
+  grid-template-rows: none !important;
+  gap: 16px !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  align-content: start;
+}
+.discover-grid > .card {
+  min-height: 118px !important;
+  max-height: none !important;
+  padding: 17px 18px !important;
+  border-radius: 26px !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.24);
+}
+.discover-grid > .card:not(:has(.ranking-row)):not(:has(form)) {
+  min-height: 118px !important;
+}
+.discover-card-head {
+  gap: 12px !important;
+}
+.discover-card-head > div {
+  padding-left: 50px !important;
+  min-height: 46px !important;
+}
+.discover-card-head h3 {
+  font-size: 22px !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  margin: 0 0 7px !important;
+}
+.discover-card-head p {
+  font-size: 13.4px !important;
+  line-height: 1.30 !important;
+  max-width: 31ch !important;
+}
+.discover-card-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 16px !important;
+  font-size: 20px !important;
+}
+.discover-grid > .card .btn.small {
+  width: 66px !important;
+  min-width: 66px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  font-size: 12px !important;
+}
+.discover-grid > .card .spacer {
+  flex: 0 0 12px !important;
+}
+.discover-section .ranking-row {
+  padding: 11px 12px !important;
+  border-radius: 17px !important;
+}
+.discover-section .ranking-row strong {
+  font-size: 14px !important;
+  line-height: 1.12 !important;
+}
+.discover-section .ranking-row small {
+  font-size: 11px !important;
+}
+@media (max-width: 430px) {
+  .discover-grid {
+    min-height: auto !important;
+    grid-template-rows: none !important;
+    gap: 14px !important;
+  }
+  .discover-grid > .card {
+    min-height: 112px !important;
+    padding: 16px !important;
+  }
+  .discover-card-head > div {
+    padding-left: 47px !important;
+    min-height: 44px !important;
+  }
+  .discover-card-head h3 {
+    font-size: 21px !important;
+  }
+  .discover-card-head p {
+    font-size: 13px !important;
+    max-width: 25ch !important;
+  }
+  .discover-card-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 15px !important;
+  }
+  .discover-grid > .card .btn.small {
+    width: 62px !important;
+    min-width: 62px !important;
+  }
+}
+
+/* V13: Keşfet kartlarını daha kompakt ama daha okunaklı hale getirir */
+.discover-grid {
+  min-height: auto !important;
+  grid-template-rows: none !important;
+  gap: 12px !important;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 2px 0 4px;
+}
+.discover-grid > .card {
+  min-height: 122px;
+  padding: 16px 17px !important;
+  border-radius: 25px !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.discover-grid > .card:not(:has(.ranking-row)):not(:has(form)) {
+  max-height: 154px;
+}
+.discover-card-head {
+  gap: 12px !important;
+}
+.discover-card-head > div {
+  padding-left: 48px !important;
+  min-height: 44px !important;
+}
+.discover-card-head h3,
+.discover-grid > .card h3 {
+  font-size: 21.5px !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+  margin-bottom: 6px !important;
+}
+.discover-card-head p {
+  font-size: 13.5px !important;
+  line-height: 1.32 !important;
+  max-width: 28ch !important;
+}
+.discover-card-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 15px !important;
+  font-size: 20px !important;
+}
+.discover-grid > .card .btn.small {
+  width: 70px !important;
+  min-width: 70px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  font-size: 12px !important;
+}
+.discover-section .ranking-row {
+  padding: 11px 12px !important;
+  border-radius: 17px !important;
+}
+.discover-section .ranking-row strong {
+  font-size: 14.5px;
+}
+@media (max-width: 430px) {
+  .discover-grid {
+    gap: 11px !important;
+    padding-top: 0;
+  }
+  .discover-grid > .card {
+    min-height: 112px;
+    padding: 14px 15px !important;
+    border-radius: 24px !important;
+  }
+  .discover-grid > .card:not(:has(.ranking-row)):not(:has(form)) {
+    max-height: 142px;
+  }
+  .discover-card-head > div {
+    padding-left: 44px !important;
+    min-height: 40px !important;
+  }
+  .discover-card-head h3,
+  .discover-grid > .card h3 {
+    font-size: 20.5px !important;
+  }
+  .discover-card-head p {
+    font-size: 13px !important;
+    max-width: 23ch !important;
+  }
+  .discover-card-icon {
+    width: 37px !important;
+    height: 37px !important;
+    border-radius: 14px !important;
+    font-size: 18px !important;
+  }
+  .discover-grid > .card .btn.small {
+    width: 64px !important;
+    min-width: 64px !important;
+  }
+}
+
+
+/* V15: profil kart hizası ve kalori başlığı temizliği */
+.profile-control-card > .row.between,
+.profile-control-card .profile-card-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  width: 100%;
+}
+.profile-control-card > .row.between > div,
+.profile-control-card .profile-card-head > div {
+  display: block !important;
+  text-align: left !important;
+  justify-self: start !important;
+  flex: 1 1 auto !important;
+  min-width: 0;
+}
+.profile-control-card h2,
+.profile-control-card h3 {
+  text-align: left !important;
+  margin: 0 !important;
+  line-height: 1.05 !important;
+}
+.profile-control-card > .row.between .btn.small,
+.profile-control-card .profile-card-head .btn.small {
+  margin-left: auto !important;
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  text-align: center;
+}
+.profile-control-card.calorie-card p:first-of-type,
+.profile-control-card.calorie-card .discover-card-head p {
+  display: none !important;
+}
+.profile-control-card .theme-row.theme-dots-only {
+  justify-content: flex-start !important;
+  padding-left: 1px;
+}
+@media (max-width: 430px) {
+  .profile-control-card > .row.between .btn.small,
+  .profile-control-card .profile-card-head .btn.small {
+    width: 68px !important;
+    min-width: 68px !important;
+    flex-basis: 68px !important;
+  }
+}
+
+.edit-program-grid { margin-bottom: 10px; }
+.edit-mode-card .btn.danger { margin-top: 10px; }
+
+
+/* V20: Programım düzenleme akışı - gün ekle kartı, tekil gün silme ve net sıra okları */
+.compact-edit-panel {
+  padding: 16px !important;
+}
+.compact-edit-panel h3 {
+  margin-bottom: 5px !important;
+}
+.compact-edit-panel p {
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  margin-bottom: 12px !important;
+}
+.day-card.editing {
+  min-height: 78px;
+  border-color: rgba(var(--accent-rgb), .34) !important;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .08), var(--card-end)) !important;
+}
+.day-card.editing .day-open {
+  padding-left: 58px !important;
+  padding-right: 132px !important;
+  cursor: default;
+}
+.day-card.editing .day-open.edit-locked:active,
+.day-card.editing:active {
+  transform: none !important;
+}
+.day-delete-btn {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #ff7676;
+  background: rgba(255,82,82,.12);
+  border: 1px solid rgba(255,82,82,.34);
+  font-size: 24px;
+  font-weight: 950;
+  z-index: 3;
+}
+.day-edit-actions {
+  right: 10px !important;
+  gap: 7px !important;
+}
+.day-edit-actions .move-buttons {
+  display: inline-flex !important;
+  gap: 5px !important;
+}
+.day-edit-actions .move-btn,
+.day-edit-actions .icon-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 15px !important;
+  font-size: 17px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 38px !important;
+}
+.day-edit-actions .move-btn {
+  background: rgba(var(--accent-rgb), .14) !important;
+  border-color: rgba(var(--accent-rgb), .34) !important;
+  color: var(--accent) !important;
+}
+.add-day-card {
+  width: 100%;
+  min-height: 82px;
+  border-radius: 24px;
+  border: 1.5px dashed rgba(var(--accent-rgb), .48);
+  background: rgba(var(--accent-rgb), .08);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 16px;
+  margin: 10px 0 18px;
+}
+.add-day-card span {
+  grid-row: 1 / span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: var(--text-on-accent);
+  background: var(--accent);
+  font-size: 26px;
+  font-weight: 950;
+}
+.add-day-card strong {
+  font-size: 17px;
+  font-weight: 950;
+}
+.add-day-card small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+@media (max-width: 430px) {
+  .day-card.editing .day-open {
+    padding-left: 54px !important;
+    padding-right: 126px !important;
+  }
+  .day-delete-btn {
+    left: 8px;
+    width: 36px;
+    height: 36px;
+  }
+  .day-edit-actions .move-btn,
+  .day-edit-actions .icon-btn {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+
+/* V21: Profil aç/kapat kartları kesin sol/sağ hizalı ve eşit punto */
+.profile-control-card {
+  text-align: left !important;
+}
+.profile-control-card > .row.between,
+.profile-control-card .profile-card-head {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  text-align: left !important;
+}
+.profile-control-card > .row.between > div,
+.profile-control-card .profile-card-head > div {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 92px) !important;
+  display: block !important;
+  justify-items: start !important;
+  align-items: start !important;
+  align-content: center !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+.profile-control-card h2,
+.profile-control-card h3 {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  font-size: 20px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.04em !important;
+  font-weight: 950 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+.profile-control-card > .row.between .btn.small,
+.profile-control-card .profile-card-head .btn.small,
+.profile-control-card button[id^="toggleProfile"] {
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 10px !important;
+  justify-self: end !important;
+  align-self: center !important;
+  text-align: center !important;
+}
+.profile-control-card .theme-row.theme-dots-only {
+  justify-content: flex-start !important;
+  justify-items: start !important;
+  text-align: left !important;
+  width: 100% !important;
+}
+.profile-control-card form,
+.profile-control-card .list-preview,
+.profile-control-card .saved-program-row,
+.profile-control-card .calorie-result,
+.profile-control-card .result,
+.profile-control-card p {
+  text-align: left !important;
+}
+@media (max-width: 430px) {
+  .profile-control-card > .row.between,
+  .profile-control-card .profile-card-head {
+    flex-wrap: nowrap !important;
+  }
+  .profile-control-card h2,
+  .profile-control-card h3 {
+    font-size: 19px !important;
+  }
+  .profile-control-card > .row.between .btn.small,
+  .profile-control-card .profile-card-head .btn.small,
+  .profile-control-card button[id^="toggleProfile"] {
+    flex-basis: 68px !important;
+    width: 68px !important;
+    min-width: 68px !important;
+  }
+}
+
+/* V22: Profil aç/kapat kart başlığı tek satır — başlık sol, AÇ/KAPAT en sağ */
+.profile-control-card > .row.between,
+.profile-control-card .profile-card-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 72px !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  column-gap: 12px !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  text-align: left !important;
+}
+.profile-control-card > .row.between > div,
+.profile-control-card .profile-card-head > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+.profile-control-card h2,
+.profile-control-card h3 {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 18.5px !important;
+  line-height: 1 !important;
+  letter-spacing: -.055em !important;
+  font-weight: 950 !important;
+}
+.profile-control-card > .row.between .btn.small,
+.profile-control-card .profile-card-head .btn.small,
+.profile-control-card button[id^="toggleProfile"] {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  flex: none !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 12px !important;
+}
+.profile-control-card .theme-row.theme-dots-only,
+.profile-control-card form,
+.profile-control-card .list-preview,
+.profile-control-card .saved-program-row,
+.profile-control-card .calorie-result,
+.profile-control-card .result {
+  margin-top: 12px !important;
+}
+@media (max-width: 380px) {
+  .profile-control-card > .row.between,
+  .profile-control-card .profile-card-head {
+    grid-template-columns: minmax(0, 1fr) 64px !important;
+    column-gap: 10px !important;
+  }
+  .profile-control-card h2,
+  .profile-control-card h3 {
+    font-size: 17.2px !important;
+  }
+  .profile-control-card > .row.between .btn.small,
+  .profile-control-card .profile-card-head .btn.small,
+  .profile-control-card button[id^="toggleProfile"] {
+    width: 64px !important;
+    min-width: 64px !important;
+  }
+}
+
+
+/* V24: profil kartları tek satır — isim solda, AÇ/KAPAT en sağda */
+.profile-control-card > .row.between,
+.profile-control-card .profile-card-head,
+.profile-control-card .discover-card-head,
+.profile-control-card .profile-toggle-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 72px !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  text-align: left !important;
+  justify-content: stretch !important;
+}
+.profile-control-card > .row.between > div,
+.profile-control-card .profile-card-head > div,
+.profile-control-card .discover-card-head > div,
+.profile-control-card .profile-toggle-head > div {
+  display: block !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  text-align: left !important;
+  justify-self: start !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.profile-control-card .profile-toggle-head h3,
+.profile-control-card > .row.between h3,
+.profile-control-card .profile-card-head h2,
+.profile-control-card .profile-card-head h3,
+.profile-control-card .discover-card-head h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  letter-spacing: -.035em !important;
+  font-weight: 950 !important;
+  justify-self: start !important;
+}
+.profile-control-card > .row.between .btn.small,
+.profile-control-card .profile-card-head .btn.small,
+.profile-control-card .discover-card-head .btn.small,
+.profile-control-card .profile-toggle-head .btn.small,
+.profile-control-card button[id^="toggleProfile"] {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  flex: 0 0 72px !important;
+}
+
+/* V24: Programım düzenleme — bölge/alt bölge sıralama mantığı gibi temiz ok sistemi */
+.day-card.day-card-editing {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px !important;
+  overflow: visible !important;
+  min-height: 76px !important;
+  border-color: rgba(var(--accent-rgb), .34) !important;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .08), var(--card-end)) !important;
+}
+.day-card.day-card-editing:active { transform: none !important; }
+.day-card.day-card-editing .day-delete-btn,
+.day-card.day-card-editing .day-inline-delete {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 15px !important;
+  z-index: auto !important;
+  font-size: 24px !important;
+}
+.day-card.day-card-editing .day-open {
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: transparent !important;
+  cursor: default !important;
+}
+.day-card.day-card-editing .day-main { min-width: 0 !important; }
+.day-card.day-card-editing .day-main strong,
+.day-card.day-card-editing .day-main span {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.day-card.day-card-editing .day-edit-actions,
+.day-card.day-card-editing .day-inline-actions {
+  position: static !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  min-width: max-content !important;
+}
+.day-card.day-card-editing .rename-day-btn {
+  position: static !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+.day-card.day-card-editing .move-buttons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.day-card.day-card-editing .move-btn,
+.day-card.day-card-editing .icon-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 15px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 38px !important;
+  font-size: 17px !important;
+}
+.day-card:not(.day-card-editing) .day-open { padding-right: 58px !important; }
+@media (max-width: 380px) {
+  .profile-control-card > .row.between,
+  .profile-control-card .profile-card-head,
+  .profile-control-card .discover-card-head,
+  .profile-control-card .profile-toggle-head {
+    grid-template-columns: minmax(0, 1fr) 64px !important;
+    column-gap: 10px !important;
+  }
+  .profile-control-card .profile-toggle-head h3,
+  .profile-control-card > .row.between h3,
+  .profile-control-card .profile-card-head h2,
+  .profile-control-card .profile-card-head h3,
+  .profile-control-card .discover-card-head h3 {
+    font-size: 15.5px !important;
+  }
+  .profile-control-card > .row.between .btn.small,
+  .profile-control-card .profile-card-head .btn.small,
+  .profile-control-card .discover-card-head .btn.small,
+  .profile-control-card .profile-toggle-head .btn.small,
+  .profile-control-card button[id^="toggleProfile"] {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    flex-basis: 64px !important;
+  }
+  .day-card.day-card-editing {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  .day-card.day-card-editing .day-edit-actions {
+    grid-column: 2 !important;
+    justify-content: flex-start !important;
+    margin-top: 8px !important;
+  }
+}
+
+
+/* V25: Profil kartları kesin düzen — sol ikon/title, sağ AÇ/KAPAT */
+.profile-control-card {
+  min-height: unset !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  text-align: left !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.profile-control-card .profile-menu-row {
+  display: grid !important;
+  grid-template-columns: 22px minmax(0, 1fr) 68px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 74px !important;
+  padding: 16px 18px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+.profile-control-card .profile-menu-row::before {
+  content: '' !important;
+  width: 8px !important;
+  height: 18px !important;
+  border-radius: 999px !important;
+  justify-self: center !important;
+  background: linear-gradient(180deg, #75d4ff, var(--accent)) !important;
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), .35) !important;
+}
+.profile-control-card .profile-menu-row h2,
+.profile-control-card .profile-menu-row h3 {
+  grid-column: 2 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  letter-spacing: -.045em !important;
+  font-weight: 950 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.profile-control-card .profile-menu-row .btn.small {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.profile-control-card > .theme-row,
+.profile-control-card > form,
+.profile-control-card > .saved-program-row,
+.profile-control-card > p,
+.profile-control-card > .calorie-result,
+.profile-control-card > .result,
+.profile-control-card .theme-row.theme-dots-only {
+  margin: 0 18px 18px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* V25: Programım düzenleme — bölge sıralama butonları gibi temiz kart */
+.day-edit-card-v25 {
+  width: 100% !important;
+  min-height: 78px !important;
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) max-content !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px !important;
+  margin: 0 0 10px !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(var(--accent-rgb), .34) !important;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .08), var(--card-end)) !important;
+  color: var(--text) !important;
+  box-sizing: border-box !important;
+}
+.day-remove-v25 {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 15px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #ff7676 !important;
+  background: rgba(255,82,82,.12) !important;
+  border: 1px solid rgba(255,82,82,.34) !important;
+  font-size: 24px !important;
+  font-weight: 950 !important;
+}
+.day-edit-main-v25 {
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) 38px !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.day-edit-main-v25 .day-main { min-width: 0 !important; }
+.day-edit-main-v25 .day-main strong,
+.day-edit-main-v25 .day-main span {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.day-edit-main-v25 .rename-v25,
+.day-reorder-v25 .move-btn {
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 15px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  font-size: 17px !important;
+}
+.day-reorder-v25 {
+  justify-self: end !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+}
+.delete-program-card {
+  width: 100% !important;
+  min-height: 78px !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255,82,82,.34) !important;
+  background: rgba(255,82,82,.08) !important;
+  color: var(--text) !important;
+  display: grid !important;
+  grid-template-columns: 48px 1fr !important;
+  grid-template-rows: auto auto !important;
+  column-gap: 12px !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 16px !important;
+  margin: 0 0 18px !important;
+}
+.delete-program-card span {
+  grid-row: 1 / span 2 !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 18px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #ff7676 !important;
+  background: rgba(255,82,82,.12) !important;
+  font-size: 28px !important;
+  font-weight: 950 !important;
+}
+.delete-program-card strong { font-size: 17px !important; font-weight: 950 !important; }
+.delete-program-card small { color: var(--muted) !important; font-size: 12px !important; margin-top: 4px !important; }
+@media (max-width: 390px) {
+  .profile-control-card .profile-menu-row { grid-template-columns: 18px minmax(0, 1fr) 64px !important; gap: 10px !important; padding: 15px 16px !important; }
+  .profile-control-card .profile-menu-row h2,
+  .profile-control-card .profile-menu-row h3 { font-size: 16.5px !important; }
+  .profile-control-card .profile-menu-row .btn.small { width: 64px !important; min-width: 64px !important; max-width: 64px !important; }
+  .day-edit-card-v25 { grid-template-columns: 38px minmax(0, 1fr) !important; }
+  .day-reorder-v25 { grid-column: 2 !important; justify-self: start !important; margin-top: 4px !important; }
+  .day-edit-main-v25 { grid-template-columns: 38px minmax(0, 1fr) 36px !important; gap: 9px !important; }
+}
+
+/* V26: Profil aç/kapat kartları — solda başlık, sağ uçta buton, işaret yok */
+.profile-control-card {
+  padding: 0 !important;
+  overflow: hidden !important;
+  text-align: left !important;
+  align-items: stretch !important;
+}
+.profile-control-card .profile-menu-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 72px !important;
+  align-items: center !important;
+  column-gap: 14px !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  padding: 16px 18px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+.profile-control-card .profile-menu-row::before {
+  content: none !important;
+  display: none !important;
+}
+.profile-control-card .profile-menu-row h2,
+.profile-control-card .profile-menu-row h3 {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.04em !important;
+  font-weight: 950 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.profile-control-card .profile-menu-row .btn.small,
+.profile-control-card .profile-menu-row button {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  flex: 0 0 72px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+@media (max-width: 390px) {
+  .profile-control-card .profile-menu-row {
+    grid-template-columns: minmax(0, 1fr) 68px !important;
+    column-gap: 10px !important;
+    padding: 15px 16px !important;
+  }
+  .profile-control-card .profile-menu-row h2,
+  .profile-control-card .profile-menu-row h3 {
+    font-size: 16px !important;
+  }
+  .profile-control-card .profile-menu-row .btn.small,
+  .profile-control-card .profile-menu-row button {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    flex-basis: 68px !important;
+  }
+}
+
+/* V28 FINAL: Profil aç/kapat satırları — başlık solda, buton kartın en sağında */
+.card.profile-control-card,
+.profile-control-card.card,
+.profile-control-card.collapsible-card {
+  padding: 0 !important;
+  display: block !important;
+  text-align: left !important;
+  overflow: hidden !important;
+}
+.card.profile-control-card > .profile-menu-row,
+.profile-control-card.card > .profile-menu-row,
+.profile-control-card.collapsible-card > .profile-menu-row,
+.profile-control-card > .profile-menu-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 70px !important;
+  padding: 16px 18px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  gap: 14px !important;
+  text-align: left !important;
+}
+.profile-control-card > .profile-menu-row::before,
+.card.profile-control-card > .profile-menu-row::before {
+  content: none !important;
+  display: none !important;
+}
+.profile-control-card > .profile-menu-row h2,
+.profile-control-card > .profile-menu-row h3,
+.card.profile-control-card > .profile-menu-row h2,
+.card.profile-control-card > .profile-menu-row h3 {
+  flex: 1 1 auto !important;
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  justify-self: auto !important;
+  align-self: center !important;
+  grid-column: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 18px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 950 !important;
+}
+.profile-control-card > .profile-menu-row .btn.small,
+.profile-control-card > .profile-menu-row button,
+.card.profile-control-card > .profile-menu-row .btn.small,
+.card.profile-control-card > .profile-menu-row button {
+  flex: 0 0 70px !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  max-width: 70px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  grid-column: auto !important;
+  justify-self: auto !important;
+}
+.profile-control-card > .theme-row,
+.profile-control-card > form,
+.profile-control-card > .saved-program-row,
+.profile-control-card .theme-row.theme-dots-only,
+.profile-control-card > .calorie-card-body,
+.profile-control-card > .calorie-form,
+.profile-control-card > .result {
+  margin: 0 18px 18px !important;
+}
+@media (max-width: 390px) {
+  .profile-control-card > .profile-menu-row,
+  .card.profile-control-card > .profile-menu-row {
+    min-height: 68px !important;
+    padding: 15px 16px !important;
+    gap: 10px !important;
+  }
+  .profile-control-card > .profile-menu-row h2,
+  .profile-control-card > .profile-menu-row h3,
+  .card.profile-control-card > .profile-menu-row h2,
+  .card.profile-control-card > .profile-menu-row h3 {
+    font-size: 16.8px !important;
+  }
+  .profile-control-card > .profile-menu-row .btn.small,
+  .profile-control-card > .profile-menu-row button,
+  .card.profile-control-card > .profile-menu-row .btn.small,
+  .card.profile-control-card > .profile-menu-row button {
+    flex-basis: 66px !important;
+    width: 66px !important;
+    min-width: 66px !important;
+    max-width: 66px !important;
+  }
+}
+
+/* V28 FINAL: Programım düzenleme günü kartları — iç içe geçmeyen ok/sil/düzenle düzeni */
+.day-edit-card-v26 {
+  width: 100% !important;
+  min-height: 76px !important;
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) max-content !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 12px !important;
+  margin: 0 0 10px !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(var(--accent-rgb), .30) !important;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .075), var(--card-end)) !important;
+  box-shadow: 0 12px 26px rgba(0,0,0,.14) !important;
+  box-sizing: border-box !important;
+}
+.day-remove-v26 {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 15px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  color: #ff7676 !important;
+  background: rgba(255,82,82,.12) !important;
+  border: 1px solid rgba(255,82,82,.34) !important;
+  font-size: 25px !important;
+  font-weight: 950 !important;
+  padding: 0 !important;
+}
+.day-edit-main-v26 {
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) 38px !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+.day-edit-main-v26 .day-number {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  border-radius: 13px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: var(--accent) !important;
+  background: rgba(var(--accent-rgb), .12) !important;
+  font-weight: 950 !important;
+}
+.day-edit-main-v26 .day-main {
+  min-width: 0 !important;
+  text-align: left !important;
+}
+.day-edit-main-v26 .day-main strong,
+.day-edit-main-v26 .day-main span {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.day-edit-main-v26 .day-main strong { font-size: 16px !important; line-height: 1.08 !important; }
+.day-edit-main-v26 .day-main span { font-size: 12px !important; color: var(--muted) !important; margin-top: 3px !important; }
+.rename-v26,
+.day-reorder-v26 .move-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 15px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  font-size: 17px !important;
+}
+.day-reorder-v26 {
+  justify-self: end !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  min-width: 38px !important;
+}
+@media (max-width: 390px) {
+  .day-edit-card-v26 {
+    grid-template-columns: 36px minmax(0, 1fr) max-content !important;
+    gap: 7px !important;
+    padding: 10px !important;
+  }
+  .day-remove-v26,
+  .rename-v26,
+  .day-reorder-v26 .move-btn { width: 34px !important; height: 34px !important; min-width: 34px !important; border-radius: 13px !important; }
+  .day-edit-main-v26 { grid-template-columns: 30px minmax(0, 1fr) 34px !important; gap: 7px !important; }
+  .day-edit-main-v26 .day-number { width: 30px !important; height: 30px !important; min-width: 30px !important; }
+  .day-edit-main-v26 .day-main strong { font-size: 14.5px !important; }
+  .day-edit-main-v26 .day-main span { font-size: 11px !important; }
+  .day-reorder-v26 { gap: 4px !important; }
+}

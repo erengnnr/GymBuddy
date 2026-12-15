@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_my_program"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="Programım" />
+        <item
+            android:id="@+id/nav_create_program"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Program Oluştur" />
+        <item
+            android:id="@+id/nav_saved_programs"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Kayıtlı Programlarım" />
+    </group>
+
+    <item android:title="Araçlar">
+        <menu>
+            <item
+                android:id="@+id/nav_calendar"
+                android:icon="@android:drawable/ic_menu_today"
+                android:title="Antrenman Takvimi" />
+            <item
+                android:id="@+id/nav_calorie_calculator"
+                android:icon="@android:drawable/ic_menu_info_details"
+                android:title="Kalori Asistanı" />
+        </menu>
+    </item>
+
+</menu>

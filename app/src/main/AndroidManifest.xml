@@ -1,0 +1,42 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:allowBackup="true" android:dataExtractionRules="@xml/data_extraction_rules" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.GymBuddy">
+        <activity android:name=".DiscoverActivity" android:exported="false"/>
+        <activity android:name=".ExampleProgramsActivity" android:exported="false"/>
+        <activity android:name=".RecipesActivity" android:exported="false"/>
+        <activity android:name=".SupplementGuideActivity" android:exported="false"/>
+        <activity android:name=".MeasurementsActivity" android:exported="false"/>
+        <activity android:name=".MuscleDetailActivity" android:exported="false"/>
+        <activity android:name=".WorkoutSummaryActivity" android:exported="false"/>
+        <activity android:name=".DayDetailActivity" android:exported="false"/>
+        <activity android:name=".EditDayActivity" android:exported="false"/>
+        <activity android:name=".SharedProgramPreviewActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="gymbuddy-83bed.web.app" android:pathPrefix="/p/"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="gymbuddy" android:host="program"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".HomeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".RoutineActivity" android:exported="false"/>
+        <activity android:name=".CalendarActivity" android:exported="false"/>
+        <activity android:name=".CalorieCalculatorActivity" android:exported="false"/>
+        <activity android:name=".SavedProgramsActivity" android:exported="false"/>
+        <activity android:name=".SettingsActivity" android:exported="false"/>
+        <activity android:name=".MainActivity" android:exported="false"/>
+        <activity android:name=".CustomProgramActivity" android:exported="false"/>
+        <activity android:name=".CustomProgramDaySelectorActivity" android:exported="false"/>
+    </application>
+</manifest>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gym Buddy</title>
+  <meta name="theme-color" content="#F5B82E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gym Buddy" />
+  <link rel="manifest" href="/manifest.webmanifest?v=28" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=28" />
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon-precomposed.png?v=28" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png?v=28" />
+  <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png?v=28" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=28" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=28" />
+  <link rel="stylesheet" href="/styles.css?v=28" />
+  <script>
+    // iOS ana ekran PWA eski service worker/cache dosyalarını agresif tutabildiği için
+    // bu hotfix sürümünde önce eski cache'leri temizleyip uygulamayı doğrudan ağdan çalıştırıyoruz.
+    (function clearOldPwaCache(){
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(regs){
+            regs.forEach(function(reg){ reg.unregister(); });
+          }).catch(function(){});
+        }
+        if (window.caches) {
+          caches.keys().then(function(keys){
+            keys.forEach(function(key){ if (key.indexOf('gymbuddy') !== -1) caches.delete(key); });
+          }).catch(function(){});
+        }
+      } catch(e) {}
+    })();
+
+    setTimeout(function() {
+      var app = document.getElementById('app');
+      if (app && app.querySelector('.boot')) {
+        app.innerHTML = '<div class="boot"><div class="logo-mark"><img src="/icons/icon-192.png?v=28" alt="Gym Buddy" /></div><h1>Gym Buddy</h1><p>Sayfa beklenenden uzun sürdü. Safari’den yenile veya site verisini temizle.</p><button class="primary" onclick="location.reload()">Yenile</button></div>';
+      }
+    }, 25000);
+  </script>
+
+</head>
+<body>
+  <div id="app">
+    <div class="boot">
+      <div class="logo-mark"><img src="/icons/icon-192.png" alt="Gym Buddy" /></div>
+      <h1>Gym Buddy</h1>
+      <p>Yükleniyor...</p>
+    </div>
+  </div>
+  <script type="module" src="/app.js?v=28"></script>
+</body>
+</html>

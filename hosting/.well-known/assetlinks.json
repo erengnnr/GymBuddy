@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.gymbuddy",
+      "sha256_cert_fingerprints": [
+        "CE:2B:21:18:94:BB:54:23:F2:D7:D2:F2:9D:31:E6:11:A2:81:66:22:C2:2C:95:85:BD:EB:6F:00:E9:A5:50:9B"
+      ]
+    }
+  }
+]

@@ -1,0 +1,18 @@
+Bu paket şunları ekler:
+
+1) Şifre sıfırlama ve e-posta doğrulama maillerinde Firebase Auth dili kod tarafında TR olarak zorlanır:
+   firebaseAuth.setLanguageCode("tr")
+
+2) Hesap oluşturunca kullanıcı otomatik girişte bırakılmaz.
+   - E-posta doğrulama maili gönderilir.
+   - Kullanıcı FirebaseAuth oturumundan çıkarılır.
+   - Mailini doğruladıktan sonra giriş yapması istenir.
+
+3) E-posta/şifre ile girişte kullanıcı emailVerified=false ise giriş engellenir.
+   - Doğrulama maili tekrar gönderilir.
+   - Oturum kapatılır.
+
+4) Google ile giriş bu doğrulama kontrolünden etkilenmez; Google sağlayıcısı zaten Google hesabı üzerinden kimlik doğrular.
+
+Not:
+Sahte/olmayan e-posta ile Firebase Auth hesabı teknik olarak oluşturulabilir; fakat kullanıcı e-postayı doğrulamadıkça uygulamaya giriş yapamaz. Bu, pratikte sahte maille hesabı kullanmayı engeller.

@@ -1,0 +1,18 @@
+Kullanıcı ID sistemi eklendi.
+
+Yeni davranış:
+- Hesap oluştururken kullanıcıdan Kullanıcı ID + e-posta + şifre istenir.
+- Kullanıcı ID 3-20 karakterdir; harf, rakam, _ veya . içerebilir.
+- Şifre kuralı korunur: en az 8 karakter, en az 1 harf ve en az 1 rakam.
+- Giriş yaparken e-posta veya kullanıcı ID kullanılabilir.
+- Şifremi Unuttum alanı e-posta veya kullanıcı ID ile çalışır.
+- Giriş yapıldıktan sonra profil kartındaki başlık kullanıcı ID olur.
+
+Ek Firebase ihtiyacı:
+- Bu sistem kullanıcıID -> e-posta eşleştirmesi için Cloud Firestore kullanır.
+- Firebase Console > Firestore Database bölümünden veritabanını oluşturman gerekir.
+- app/build.gradle.kts içine firebase-firestore dependency eklendi.
+
+Koleksiyonlar:
+- usernames/{kullaniciIdLower}
+- users/{uid}

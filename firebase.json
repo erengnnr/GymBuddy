@@ -1,0 +1,33 @@
+{
+  "hosting": {
+    "public": "hosting",
+
+    "ignore": [
+      "firebase.json",
+      "**/node_modules/**"
+    ],
+
+    "rewrites": [
+      {
+        "source": "/indir{,/**}",
+        "destination": "/download.html"
+      },
+      {
+        "source": "/p/**",
+        "destination": "/program.html"
+      }
+    ],
+
+    "headers": [
+      {
+        "source": "/.well-known/assetlinks.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    ]
+  }
+}

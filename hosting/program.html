@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Paylaşılan GymBuddy Programı</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(255, 213, 74, .22),
+          transparent 36%
+        ),
+        #090909;
+      color: #fff;
+    }
+
+    .page-card {
+      width: min(100%, 560px);
+      padding: 28px;
+      border: 1px solid #55491c;
+      border-radius: 32px;
+      background:
+        linear-gradient(
+          135deg,
+          #302a10,
+          #211f17 48%,
+          #1c1c1e
+        );
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .4);
+    }
+
+    .eyebrow {
+      color: #ffd54a;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(26px, 7vw, 38px);
+      line-height: 1.08;
+    }
+
+    .intro {
+      margin: 0;
+      color: #b9b9bf;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .action-link {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        transform 120ms ease,
+        opacity 120ms ease;
+    }
+
+    .action-link:active,
+    .copy-button:active {
+      transform: scale(.97);
+    }
+
+    .primary {
+      background: #ffd54a;
+      color: #111;
+    }
+
+    .secondary {
+      border: 1px solid #665817;
+      background: #25210f;
+      color: #ffd54a;
+    }
+
+    .program-preview {
+      overflow: hidden;
+      border: 1px solid #49494e;
+      border-radius: 24px;
+      background: rgba(15, 15, 16, .86);
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+      padding: 16px;
+      border-bottom: 1px solid #343439;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .preview-heading {
+      min-width: 0;
+    }
+
+    .preview-label {
+      color: #ffd54a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+    }
+
+    .preview-description {
+      margin-top: 4px;
+      color: #a8a8ae;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .copy-button {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 1px solid #76651c;
+      border-radius: 999px;
+      background: #2d270f;
+      color: #ffd54a;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition:
+        transform 120ms ease,
+        opacity 120ms ease;
+    }
+
+    .copy-button:disabled {
+      cursor: default;
+      opacity: .45;
+    }
+
+    .program-text {
+      width: 100%;
+      max-height: 420px;
+      min-height: 190px;
+      margin: 0;
+      overflow: auto;
+      padding: 18px;
+      border: 0;
+      background: transparent;
+      color: #f1f1f3;
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+      font-size: 12px;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+
+    .status {
+      padding: 0 16px 15px;
+      color: #86868d;
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+
+    .status.error {
+      color: #ff8b8b;
+    }
+
+    .share-id {
+      margin-top: 18px;
+      color: #77777d;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 14px;
+      }
+
+      .page-card {
+        padding: 21px;
+        border-radius: 27px;
+      }
+
+      .preview-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .copy-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page-card">
+    <div class="eyebrow">GYMBUDDY • PAYLAŞILAN PROGRAM</div>
+
+    <h1>Programı görüntüle ve kaydet</h1>
+
+    <p class="intro">
+      Programı GymBuddy'de açabilir, hareket listesini burada inceleyebilir
+      veya metin olarak kopyalayabilirsin.
+    </p>
+
+    <div class="actions">
+      <a
+        id="openApp"
+        class="action-link primary"
+        href="#"
+      >
+        GymBuddy'de Görüntüle
+      </a>
+
+      <section
+        class="program-preview"
+        aria-labelledby="programPreviewTitle"
+      >
+        <header class="preview-header">
+          <div class="preview-heading">
+            <div
+              id="programPreviewTitle"
+              class="preview-label"
+            >
+              PROGRAM METNİ
+            </div>
+
+            <div class="preview-description">
+              Günler, hareketler, set ve tekrar bilgileri
+            </div>
+          </div>
+
+          <button
+            id="copyButton"
+            class="copy-button"
+            type="button"
+            disabled
+          >
+            Yükleniyor…
+          </button>
+        </header>
+
+        <pre
+          id="programText"
+          class="program-text"
+          tabindex="0"
+        >Paylaşılan program yükleniyor…</pre>
+
+        <div
+          id="programStatus"
+          class="status"
+          aria-live="polite"
+        >
+          Firestore'daki program bilgileri kontrol ediliyor.
+        </div>
+      </section>
+
+      <a
+        class="action-link secondary"
+        href="https://play.google.com/store/apps/details?id=com.example.gymbuddy"
+      >
+        Google Play'den İndir
+      </a>
+    </div>
+
+    <div
+      id="shareId"
+      class="share-id"
+    ></div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const projectId = "gymbuddy-83bed";
+    const parts = location.pathname
+      .split("/")
+      .filter(Boolean);
+
+    const shareId = parts[0] === "p"
+      ? parts[1]
+      : parts.at(-1);
+
+    const openButton = document.getElementById("openApp");
+    const copyButton = document.getElementById("copyButton");
+    const programText = document.getElementById("programText");
+    const programStatus = document.getElementById("programStatus");
+    const shareIdBox = document.getElementById("shareId");
+
+    let copyableText = "";
+
+    function decodeFirestoreValue(value) {
+      if (!value || typeof value !== "object") {
+        return null;
+      }
+
+      if ("stringValue" in value) {
+        return value.stringValue;
+      }
+
+      if ("integerValue" in value) {
+        return Number(value.integerValue);
+      }
+
+      if ("doubleValue" in value) {
+        return Number(value.doubleValue);
+      }
+
+      if ("booleanValue" in value) {
+        return Boolean(value.booleanValue);
+      }
+
+      if ("timestampValue" in value) {
+        return value.timestampValue;
+      }
+
+      if ("nullValue" in value) {
+        return null;
+      }
+
+      if ("arrayValue" in value) {
+        const values = value.arrayValue?.values ?? [];
+        return values.map(decodeFirestoreValue);
+      }
+
+      if ("mapValue" in value) {
+        return decodeFirestoreFields(
+          value.mapValue?.fields ?? {}
+        );
+      }
+
+      return null;
+    }
+
+    function decodeFirestoreFields(fields) {
+      return Object.fromEntries(
+        Object.entries(fields ?? {}).map(
+          ([key, value]) => [
+            key,
+            decodeFirestoreValue(value)
+          ]
+        )
+      );
+    }
+
+    function decodeFirestoreDocument(documentData) {
+      return decodeFirestoreFields(
+        documentData?.fields ?? {}
+      );
+    }
+
+    function safeDecode(value) {
+      const stringValue = String(value ?? "");
+
+      try {
+        return decodeURIComponent(stringValue);
+      } catch {
+        return stringValue;
+      }
+    }
+
+    function parseExerciseInputs(raw) {
+      const result = new Map();
+
+      String(raw ?? "")
+        .split("||")
+        .filter(Boolean)
+        .forEach((item) => {
+          const parts = item.split("::");
+
+          if (parts.length < 3) {
+            return;
+          }
+
+          const exerciseName = safeDecode(parts[0]).trim();
+
+          if (!exerciseName) {
+            return;
+          }
+
+          result.set(exerciseName, {
+            sets: safeDecode(parts[1]).trim(),
+            reps: safeDecode(parts[2]).trim()
+          });
+        });
+
+      return result;
+    }
+
+    function parseExerciseDetails(raw) {
+      const result = new Map();
+
+      String(raw ?? "")
+        .split("||")
+        .filter(Boolean)
+        .forEach((item) => {
+          const separatorIndex = item.indexOf("::");
+
+          if (separatorIndex < 0) {
+            return;
+          }
+
+          const exerciseName = item
+            .slice(0, separatorIndex)
+            .trim();
+
+          const detail = item
+            .slice(separatorIndex + 2)
+            .trim();
+
+          if (exerciseName) {
+            result.set(exerciseName, detail);
+          }
+        });
+
+      return result;
+    }
+
+    function extractPlanFromDetail(detail) {
+      const text = String(detail ?? "");
+
+      const setMatch = text.match(
+        /(\d+)\s*set/i
+      );
+
+      const repMatch = text.match(
+        /(?:x|×)\s*([0-9]+(?:\s*[–-]\s*[0-9]+)?)/i
+      );
+
+      return {
+        sets: setMatch?.[1] ?? "",
+        reps: repMatch?.[1]
+          ?.replace(/\s+/g, "")
+          ?? ""
+      };
+    }
+
+    function normalizeDays(days) {
+      if (!Array.isArray(days)) {
+        return [];
+      }
+
+      return days
+        .filter(
+          (day) =>
+            day &&
+            typeof day === "object"
+        )
+        .map((day, index) => ({
+          displayName:
+            String(day.displayName ?? "").trim()
+            || `Gün ${index + 1}`,
+
+          order:
+            Number.isFinite(Number(day.order))
+              ? Number(day.order)
+              : index,
+
+          exercises:
+            Array.isArray(day.exercises)
+              ? day.exercises
+                  .map(
+                    (exercise) =>
+                      String(exercise ?? "").trim()
+                  )
+                  .filter(Boolean)
+              : [],
+
+          details:
+            String(day.details ?? ""),
+
+          inputs:
+            String(day.inputs ?? "")
+        }))
+        .sort(
+          (first, second) =>
+            first.order - second.order
+        );
+    }
+
+    function formatExerciseLine(
+      exerciseName,
+      inputMap,
+      detailMap
+    ) {
+      const input = inputMap.get(exerciseName) ?? {};
+      const fallback = extractPlanFromDetail(
+        detailMap.get(exerciseName)
+      );
+
+      const sets = input.sets || fallback.sets;
+      const reps = input.reps || fallback.reps;
+
+      const planParts = [];
+
+      if (sets) {
+        planParts.push(`${sets} set`);
+      }
+
+      if (reps) {
+        planParts.push(`${reps} tekrar`);
+      }
+
+      return planParts.length > 0
+        ? `- ${exerciseName} — ${planParts.join(" × ")}`
+        : `- ${exerciseName}`;
+    }
+
+    function buildProgramText(program) {
+      const programName =
+        String(program.name ?? "").trim()
+        || "Paylaşılan GymBuddy Programı";
+
+      const ownerName =
+        String(program.ownerName ?? "").trim()
+        || "GymBuddy kullanıcısı";
+
+      const days = normalizeDays(program.days);
+      const lines = [
+        programName,
+        `${days.length} Günlük GymBuddy Programı`,
+        `Paylaşan: ${ownerName}`,
+        ""
+      ];
+
+      days.forEach((day, dayIndex) => {
+        lines.push(
+          `${dayIndex + 1}. GÜN — ${day.displayName}`
+        );
+
+        const inputMap = parseExerciseInputs(day.inputs);
+        const detailMap = parseExerciseDetails(day.details);
+
+        if (day.exercises.length === 0) {
+          lines.push("- Hareket eklenmemiş");
+        } else {
+          day.exercises.forEach((exerciseName) => {
+            lines.push(
+              formatExerciseLine(
+                exerciseName,
+                inputMap,
+                detailMap
+              )
+            );
+          });
+        }
+
+        lines.push("");
+      });
+
+      lines.push(
+        "Bu program GymBuddy ile paylaşıldı."
+      );
+
+      return lines.join("\n").trim();
+    }
+
+    async function copyTextToClipboard(text) {
+      if (
+        navigator.clipboard &&
+        window.isSecureContext
+      ) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textArea = document.createElement("textarea");
+
+      textArea.value = text;
+      textArea.setAttribute("readonly", "");
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      textArea.style.pointerEvents = "none";
+
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      const copied = document.execCommand("copy");
+      textArea.remove();
+
+      if (!copied) {
+        throw new Error("Kopyalama desteklenmiyor.");
+      }
+    }
+
+    async function handleCopy() {
+      if (!copyableText) {
+        return;
+      }
+
+      const previousText = copyButton.textContent;
+
+      try {
+        await copyTextToClipboard(copyableText);
+        copyButton.textContent = "Kopyalandı ✓";
+        programStatus.textContent =
+          "Program metni panoya kopyalandı.";
+        programStatus.classList.remove("error");
+      } catch {
+        copyButton.textContent = "Kopyalanamadı";
+        programStatus.textContent =
+          "Metni basılı tutup manuel olarak seçebilirsin.";
+        programStatus.classList.add("error");
+      }
+
+      window.setTimeout(() => {
+        copyButton.textContent = previousText;
+      }, 1800);
+    }
+
+    async function loadSharedProgram() {
+      if (!shareId) {
+        openButton.removeAttribute("href");
+        openButton.textContent = "Bağlantı geçersiz";
+
+        copyButton.disabled = true;
+        copyButton.textContent = "Kopyalanamaz";
+
+        programText.textContent =
+          "Paylaşım kimliği bağlantıda bulunamadı.";
+
+        programStatus.textContent =
+          "Gönderilen bağlantının /p/<kimlik> biçiminde olması gerekiyor.";
+
+        programStatus.classList.add("error");
+        shareIdBox.textContent =
+          "Paylaşım kimliği bulunamadı.";
+        return;
+      }
+
+      openButton.href =
+        `gymbuddy://program/${encodeURIComponent(shareId)}`;
+
+      shareIdBox.textContent =
+        `Paylaşım kimliği: ${shareId}`;
+
+      const documentUrl =
+        "https://firestore.googleapis.com/v1/" +
+        `projects/${projectId}/databases/(default)/` +
+        "documents/sharedPrograms/" +
+        encodeURIComponent(shareId);
+
+      try {
+        const response = await fetch(
+          documentUrl,
+          {
+            method: "GET",
+            headers: {
+              "Accept": "application/json"
+            }
+          }
+        );
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error(
+              "Program bulunamadı veya paylaşım kaldırılmış."
+            );
+          }
+
+          if (response.status === 403) {
+            throw new Error(
+              "Firestore okuma izni reddedildi. sharedPrograms kuralını kontrol et."
+            );
+          }
+
+          throw new Error(
+            `Program yüklenemedi (HTTP ${response.status}).`
+          );
+        }
+
+        const documentData = await response.json();
+        const program = decodeFirestoreDocument(
+          documentData
+        );
+
+        copyableText = buildProgramText(program);
+        programText.textContent = copyableText;
+
+        copyButton.disabled = false;
+        copyButton.textContent = "Metni Kopyala";
+
+        programStatus.textContent =
+          "Program Firestore'dan yüklendi. " +
+          "Kişisel ağırlık bilgileri metne eklenmez.";
+
+        programStatus.classList.remove("error");
+
+        const programName =
+          String(program.name ?? "").trim();
+
+        if (programName) {
+          document.title =
+            `${programName} • GymBuddy`;
+        }
+      } catch (error) {
+        copyableText = "";
+
+        copyButton.disabled = true;
+        copyButton.textContent = "Kopyalanamaz";
+
+        programText.textContent =
+          error instanceof Error
+            ? error.message
+            : "Program yüklenirken bilinmeyen bir hata oluştu.";
+
+        programStatus.textContent =
+          "GymBuddy uygulaması yüklüyse üstteki düğmeyle programı uygulamada açabilirsin.";
+
+        programStatus.classList.add("error");
+      }
+    }
+
+    copyButton.addEventListener(
+      "click",
+      handleCopy
+    );
+
+    loadSharedProgram();
+  </script>
+</body>
+</html>

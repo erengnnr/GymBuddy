@@ -1,0 +1,31 @@
+GymBuddy Firebase Profil Giriş Sistemi
+
+Bu paket, Firebase Authentication'ı uygulama açılışına değil Profil sekmesindeki popup giriş sistemine bağlar.
+
+Eklenen/bağlanan özellikler:
+- Profil sekmesinde “Giriş Yap” popup'ı
+- E-posta + şifre ile hesap oluşturma
+- E-posta + şifre ile giriş
+- Şifremi unuttum / reset maili
+- FirebaseAuth currentUser ile profil durumunu gösterme
+- Çıkış yapma
+- Google ile giriş butonu
+
+Önemli Google notu:
+Yüklediğin mevcut google-services.json içinde oauth_client boş görünüyor. Bu yüzden Google ile giriş şu an güvenli şekilde uyarı verir; uygulama çökmez.
+Google girişinin gerçekten çalışması için:
+1) Android Studio terminalinde: gradlew signingReport
+2) debug SHA-1 değerini Firebase Console > Project settings > Your apps > SHA certificate fingerprints kısmına ekle
+3) Authentication > Sign-in method > Google provider'ını enable et
+4) google-services.json dosyasını tekrar indirip app/google-services.json üzerine koy
+
+E-posta/şifre için:
+Firebase Console > Authentication > Sign-in method > Email/Password > Enable açık olmalı.
+
+Dosya yolları:
+- app/google-services.json
+- build.gradle.kts
+- settings.gradle.kts
+- app/build.gradle.kts
+- app/src/main/AndroidManifest.xml
+- app/src/main/java/com/example/gymbuddy/HomeActivity.kt

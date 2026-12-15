@@ -1,0 +1,15 @@
+Bu paket iki şeyi düzeltir:
+
+1) E-posta doğrulama linki daha güvenli/standart web action ayarlarıyla gönderilir.
+   - firebaseAuth.setLanguageCode("tr") korunur.
+   - user.sendEmailVerification(buildAuthActionCodeSettings()) kullanılır.
+   - ActionCodeSettings URL: https://gymbuddy-83bed.firebaseapp.com
+   - handleCodeInApp: false
+
+2) Şifre doğru ama e-posta doğrulanmamışsa altta çıkan uyarı artık daha net:
+   "Şifren doğru; giriş için e-posta onayını tamamlaman gerekiyor. Doğrulama mailini tekrar gönderdim."
+
+Notlar:
+- Eski gönderilen doğrulama mailleri değişmez; paketi uyguladıktan sonra yeni doğrulama maili göndermelisin.
+- Firebase Console > Authentication > Settings > Authorized domains içinde gymbuddy-83bed.firebaseapp.com görünmeli.
+- Eğer link hâlâ tıklanamıyorsa sorun mail istemcisinin plain-text/bağlantı algısı veya Firebase varsayılan mail formatı olabilir; linki uzun basıp/kopyalayarak tarayıcıda test et.

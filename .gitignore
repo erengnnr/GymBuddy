@@ -1,0 +1,40 @@
+# Android Studio
+*.iml
+/.idea/
+.DS_Store
+
+# Gradle and generated Android files
+.gradle/
+/.kotlin/
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Android packages and signing
+/apk-builds/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Firebase and local credentials
+/.firebase/
+/.firebaserc
+/app/google-services.json
+firebase-debug.log
+firebase-debug.*.log
+*firebase-adminsdk*.json
+*service-account*.json
+serviceAccountKey.json
+.env
+.env.*
+!.env.example
+
+# Local dependencies
+node_modules/
+.venv/

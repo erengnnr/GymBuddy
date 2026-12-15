@@ -1,0 +1,11 @@
+Öneri Gönder değişikliği:
+
+- Mail uygulaması / taslak açma kaldırıldı.
+- Öneriler artık doğrudan Firebase Firestore içindeki `feedback` koleksiyonuna yazılıyor.
+- Firebase Console > Firestore Database > Data > feedback kısmından önerileri görebilirsin.
+- Konu/içerik alanlarının inputType ayarı değiştirildi; Türkçe karakter ve çok satırlı metin girişine uygun hale getirildi.
+
+Not:
+- Bu, web sitelerindeki yorum/iletişim formu mantığına benzer şekilde doğrudan veritabanına kaydeder.
+- Direkt e-posta olarak sana gelmesi istenirse güvenli çözüm için Cloud Functions veya Firebase Trigger Email extension gerekir.
+- Geliştirme aşamasında Firestore rules test mode ise çalışır. Güvenli kuralları yayına çıkmadan ayrıca ayarlamak gerekir.
